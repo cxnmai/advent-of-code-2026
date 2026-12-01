@@ -8,12 +8,15 @@ pub fn product_of_three_most_common(ids: Vec<i32>) -> i32 {
         if let Some(freq) = freqs.get(&id) {
             let new_freq = freq + 1;
             freqs.insert(id, new_freq);
+            if top_three.contains(&id) {
+                continue;
+            }
             for (i, val) in top_three.iter().enumerate().rev() {
               if *val == -1 {
                 top_three[i] = id;
                 break;
               }
-              if new_freq >= *freqs.get(val).unwrap() {
+              if new_freq > *freqs.get(val).unwrap() {
                     top_three[i] = id;
                     break;
                 }
